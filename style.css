@@ -1,0 +1,57 @@
+body {
+    background-color: black;
+    margin: 0;
+    overflow: hidden;
+    color: white; /* Make text visible against black background */
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+canvas {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1; /* Make sure canvas is behind text */
+}
+
+#text-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2; /* Place text on top of canvas */
+    font-size: 5vw;
+    font-weight: bold;
+    letter-spacing: 0.5vw;
+}
+
+.char {
+    display: inline-block;
+    opacity: 0;
+    transform: scale(0.5) translateY(20px);
+    transition: all 0.5s ease-out;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -100px; /* Start below the screen */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 30px;
+    border-radius: 50%;
+    transition: transform 3s ease-in;
+    animation: float-up 5s ease-in forwards;
+}
+
+@keyframes float-up {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-800px);
+        opacity: 0;
+    }
+}
